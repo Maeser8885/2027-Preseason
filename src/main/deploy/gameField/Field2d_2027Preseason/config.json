@@ -1,0 +1,9 @@
+{
+  "name": "2027Preseason", 
+  "isFTC": false,
+  "coordinateSystem": "wall-blue",
+  "topLeft": [74, 180],
+  "bottomRight": [2513, 1255],
+  "widthInches": 649,
+  "heightInches": 261
+}
