@@ -1,10 +1,8 @@
 {
-  "robotWidth": 0.6731,
-  "robotLength": 0.673,
+  "robotWidth": 0.076,
+  "robotLength": 0.6985,
   "holonomicMode": true,
-  "pathFolders": [
-    "FarLeftShoot"
-  ],
+  "pathFolders": [],
   "autoFolders": [],
   "defaultMaxVel": 3.0,
   "defaultMaxAccel": 3.0,
