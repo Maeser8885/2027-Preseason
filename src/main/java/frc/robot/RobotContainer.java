@@ -9,7 +9,7 @@ import frc.robot.commands.Autos;
 import frc.robot.commands.ExampleCommand;
 import frc.robot.subsystems.DriveSubsystem;
 import frc.robot.subsystems.ExampleSubsystem;
-import frc.robot.subsystems.IntakeSubsystem;
+import frc.robot.subsystems.DiskSubsystem;
 import frc.robot.subsystems.ShooterSubsystem;
 import frc.robot.subsystems.VisionSubsystem;
 import swervelib.SwerveDrive;
@@ -53,10 +53,8 @@ public class RobotContainer {
 
   private final ExampleSubsystem m_exampleSubsystem = new ExampleSubsystem();
   private final DriveSubsystem m_driveSubsystem;
-  // private final VisionSubsystem m_visionSubsystem = new VisionSubsystem();
-  // private final ShooterSubsystem m_ShooterSubsystem = new ShooterSubsystem();
-  // private final IntakeSubsystem m_IntakeSubsystem = new IntakeSubsystem();
 
+  private final DiskSubsystem m_DiskSubsystem = new DiskSubsystem();
   private final CommandXboxController m_driverController = new CommandXboxController(OperatorConstants.kDriverControllerPort);
   // private final CommandXboxController m_operatorController = new CommandXboxController(OperatorConstants.kOperatorControllerPort);
 
@@ -135,8 +133,8 @@ public class RobotContainer {
         //  m_operatorController.b().or(m_operatorController.x()).toggleOnFalse(m_IntakeSubsystem.stopRollers()); //stop intake
 
         // m_operatorController.a().toggleOnTrue(m_ShooterSubsystem.unfeed());
-        // m_operatorController.leftTrigger().toggleOnTrue(m_ShooterSubsystem.shootAndFeed()); // Shoot both full speed
-        // m_operatorController.rightTrigger().toggleOnTrue(m_ShooterSubsystem.spinUpAndShoot()); // Spin up and shoot
+         m_driverController.b().toggleOnFalse(m_DiskSubsystem.stopDisk()); // Shoot both full speed
+         m_driverController.b().toggleOnTrue(m_DiskSubsystem.runDisk()); // Spin up and shoot
         // m_operatorController.rightTrigger().or(m_operatorController.leftTrigger()).or(m_operatorController.a()).toggleOnFalse(m_ShooterSubsystem.stop());
 
     // Schedule `exampleMethodCommand` when the Xbox controller's B button is pressed,

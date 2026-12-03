@@ -6,9 +6,9 @@
   },
   "invertedIMU": false,
   "modules": [
-    "frontleftpink.json",
-    "frontrightpink.json",
-    "backleftpink.json",
-    "backrightpink.json"
+    "frontleft.json",
+    "frontright.json",
+    "backleft.json",
+    "backright.json"
   ]
 }

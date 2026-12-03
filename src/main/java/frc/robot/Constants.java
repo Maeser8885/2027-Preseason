@@ -58,15 +58,13 @@ public final class Constants {
 
   public static class IntakeConstants {
     // CAN IDs
-    public static final int kArmMotorId = 50;
+    public static final int kArmMotorId = 12;
     public static final int kRollerMotorId = 48;
 
     // Arm gear ratio (20:1 reduction between NEO and arm pivot)
     public static final double kArmGearRatio = 20.0;
 
     // Arm positions in degrees (0 = stowed/vertical, positive = deployed)
-    public static final double kStowedSetpoint = 0.0;
-    public static final double kDeployedSetpoint = -3.5;
 
     // Soft limits — prevent arm from going past physical range
     public static final float kForwardSoftLimit = 2.0f;

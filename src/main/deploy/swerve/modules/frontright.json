@@ -1,22 +1,22 @@
 {
   "location": {
-    "front": 10.625,
-    "left": -10.375
+    "front": 15,
+    "left": -15
   },
-"absoluteEncoderOffset": 132.4893136817312,
+  "absoluteEncoderOffset": 174.54,
   "drive": {
     "type": "sparkmax_neo",
-    "id": 55,
+    "id": 3,
     "canbus": null
   },
   "angle": {
     "type": "sparkmax_neo",
-    "id": 56,
+    "id": 8,
     "canbus": null
   },
   "encoder": {
     "type": "thrifty",
-    "id": 2,
+    "id": 0,
     "canbus": null
   },
   "inverted": {
