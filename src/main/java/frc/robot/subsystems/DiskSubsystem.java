@@ -49,26 +49,33 @@ import frc.robot.Constants.IntakeConstants;
 public class DiskSubsystem extends SubsystemBase {
 
   private final SparkMax diskMotor;
+  private final SparkMax diskMotor2;
   public DiskSubsystem() {
     // Disk motor — NEO (brushless), geared for torque
     diskMotor = new SparkMax(IntakeConstants.kArmMotorId, MotorType.kBrushless);
+    diskMotor2 = new SparkMax(13, MotorType.kBrushless);
   }
 
 
   public Command runDisk() {
     return run(() -> {
       diskMotor.set(IntakeConstants.kRollerSpeed);
+      diskMotor2.set(IntakeConstants.kRollerSpeed);
     });
   }
 
 
   public Command stopDisk() {
-    return run(() -> diskMotor.set(0));
+    return runOnce(() -> {
+      diskMotor.set(0);
+      diskMotor2.set(0);
+    });
   }
 
   public Command stop() {
     return run(() -> {
       diskMotor.set(0);
+      diskMotor2.set(0);
     });
   }
 

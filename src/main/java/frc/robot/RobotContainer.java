@@ -73,9 +73,10 @@ public class RobotContainer {
     // NamedCommands.registerCommand("stopIntake", m_IntakeSubsystem.stop());
     // NamedCommands.registerCommand("stopShooting", m_ShooterSubsystem.stop());
     // NamedCommands.registerCommand("setAngleRightClockwise", m_driveSubsystem.setAngleOffset(90));
-    
-    // autoChooser = AutoBuilder.buildAutoChooser();
-    // SmartDashboard.putData(autoChooser);
+    NamedCommands.registerCommand(("runDisk"), m_DiskSubsystem.runDisk());
+    NamedCommands.registerCommand(("stopDisk"), m_DiskSubsystem.stopDisk());
+    autoChooser = AutoBuilder.buildAutoChooser();
+     SmartDashboard.putData(autoChooser);
 
     configureBindings();
 
@@ -135,6 +136,7 @@ public class RobotContainer {
         // m_operatorController.a().toggleOnTrue(m_ShooterSubsystem.unfeed());
          m_driverController.b().toggleOnFalse(m_DiskSubsystem.stopDisk()); // Shoot both full speed
          m_driverController.b().toggleOnTrue(m_DiskSubsystem.runDisk()); // Spin up and shoot
+
         // m_operatorController.rightTrigger().or(m_operatorController.leftTrigger()).or(m_operatorController.a()).toggleOnFalse(m_ShooterSubsystem.stop());
 
     // Schedule `exampleMethodCommand` when the Xbox controller's B button is pressed,
@@ -149,12 +151,12 @@ public class RobotContainer {
    */
   public Command getAutonomousCommand() {
     // An example command will be run in autonomous
-    // return autoChooser.getSelected();
-    return new SequentialCommandGroup(
+     return autoChooser.getSelected();
+    //return new SequentialCommandGroup(
       // m_ShooterSubsystem.spinUpAndShoot()
       // ,new WaitCommand(10),
       // m_ShooterSubsystem.stop()
-    );
+   // );
   }
 
   public void debugPeriodic(){
