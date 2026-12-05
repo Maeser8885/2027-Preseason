@@ -106,6 +106,10 @@ public class RobotContainer {
   }
 
 
+  public void syncSwerveEncoders() {
+    m_driveSubsystem.syncEncoders();
+  }
+
   public void teleopInit(){
     // CommandScheduler.getInstance().schedule(m_ShooterSubsystem.stop());
 
@@ -122,7 +126,7 @@ public class RobotContainer {
    * joysticks}.
    */
   private void configureBindings() {
-         m_driverController.a().toggleOnTrue(m_driveSubsystem.zeroYaw());
+         m_driverController.a().onTrue(m_driveSubsystem.zeroYaw());
         
         
         //  m_operatorController.povUp().toggleOnTrue(m_IntakeSubsystem.deploy()); // intake extend

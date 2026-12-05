@@ -90,14 +90,15 @@ public class DriveSubsystem extends SubsystemBase {
     double maxSpeed = Constants.DriveConstants.maxSpeed.in(MetersPerSecond);
     File swerveJsonDirectory = new File(Filesystem.getDeployDirectory(), "swerve");
     try {
+      SwerveDriveTelemetry.verbosity = TelemetryVerbosity.HIGH;
       swerveDrive = new SwerveParser(swerveJsonDirectory).createSwerveDrive(maxSpeed);
+      swerveDrive.setModuleEncoderAutoSynchronize(true, 1);
       
     } catch (Exception e) {
       e.printStackTrace();
       System.out.println("Issue with parsing swerve Json directory.");
     }
 
-    SwerveDriveTelemetry.verbosity = TelemetryVerbosity.HIGH;
   }
 
   public Pose2d getPose() {
@@ -146,8 +147,13 @@ public class DriveSubsystem extends SubsystemBase {
     swerveDrive.updateOdometry();
   }
 
+  /** Re-seeds every steering motor from its absolute encoder. */
+  public void syncEncoders() {
+    swerveDrive.synchronizeModuleEncoders();
+  }
+
   public Command zeroYaw(){
-    return run(() -> swerveDrive.zeroGyro());
+    return runOnce(() -> swerveDrive.zeroGyro());
   }
 
   @Override
