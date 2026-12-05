@@ -27,6 +27,7 @@ import edu.wpi.first.wpilibj.AnalogEncoder;
 import edu.wpi.first.wpilibj.smartdashboard.SendableChooser;
 import edu.wpi.first.wpilibj.smartdashboard.SmartDashboard;
 import edu.wpi.first.wpilibj2.command.Command;
+import edu.wpi.first.wpilibj2.command.Commands;
 import edu.wpi.first.wpilibj2.command.CommandScheduler;
 import edu.wpi.first.wpilibj2.command.RunCommand;
 import edu.wpi.first.wpilibj2.command.ScheduleCommand;
@@ -76,6 +77,7 @@ public class RobotContainer {
     NamedCommands.registerCommand(("runDisk"), m_DiskSubsystem.runDisk());
     NamedCommands.registerCommand(("stopDisk"), m_DiskSubsystem.stopDisk());
     autoChooser = AutoBuilder.buildAutoChooser();
+    autoChooser.setDefaultOption("Drive Forward + Shoot", driveForwardAndShoot());
      SmartDashboard.putData(autoChooser);
 
     configureBindings();
@@ -145,6 +147,15 @@ public class RobotContainer {
     // Schedule `exampleMethodCommand` when the Xbox controller's B button is pressed,
     // cancelling on release.
     //m_driverController.b().whileTrue(m_exampleSubsystem.exampleMethodCommand());
+  }
+
+  /** Auto: drive forward 2 s at 30% speed, stop, spin the disk motors 3 s, stop. */
+  private Command driveForwardAndShoot() {
+    return Commands.sequence(
+        m_driveSubsystem.driveAngularVelocity(() -> 0.0, () -> 0.3, () -> 0.0).withTimeout(2.0),
+        m_driveSubsystem.driveAngularVelocity(() -> 0.0, () -> 0.0, () -> 0.0).withTimeout(0.25),
+        m_DiskSubsystem.runDisk().withTimeout(3.0),
+        m_DiskSubsystem.stopDisk());
   }
 
   /**
