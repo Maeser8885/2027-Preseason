@@ -5,12 +5,6 @@
     "data": {
       "commands": [
         {
-          "type": "path",
-          "data": {
-            "pathName": "Pathto2"
-          }
-        },
-        {
           "type": "race",
           "data": {
             "commands": [

@@ -67,7 +67,7 @@ public final class Constants {
     // Arm positions in degrees (0 = stowed/vertical, positive = deployed)
 
     // Soft limits — prevent arm from going past physical range
-    public static final float kForwardSoftLimit = 2.0f;
+    public static final float kForwardSoftLimit = -4.0f;
     public static final float kReverseSoftLimit = -4.0f;
 
     // Arm PID gains — start with P only, add D if it oscillates
