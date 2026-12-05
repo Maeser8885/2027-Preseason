@@ -86,7 +86,7 @@ public class RobotContainer {
   public void configureDriveChooser(){
     
     driveChooser.setDefaultOption("Robot Oriented", m_driveSubsystem.driveAngularVelocity(
-      () -> MathUtil.applyDeadband(m_driverController.getLeftX(), 0.1),
+      () -> m_driverController.getLeftX(),
        () -> -MathUtil.applyDeadband(m_driverController.getLeftY(), 0.1),
         () -> MathUtil.applyDeadband(m_driverController.getRightX(), 0.1)));
 

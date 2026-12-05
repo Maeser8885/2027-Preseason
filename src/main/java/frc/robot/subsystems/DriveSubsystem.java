@@ -27,6 +27,7 @@ import edu.wpi.first.util.datalog.DoubleLogEntry;
 import edu.wpi.first.wpilibj.DriverStation;
 import edu.wpi.first.wpilibj.DriverStation.Alliance;
 import edu.wpi.first.wpilibj.Filesystem;
+import edu.wpi.first.wpilibj.smartdashboard.SmartDashboard;
 import edu.wpi.first.wpilibj2.command.Command;
 import edu.wpi.first.wpilibj2.command.Commands;
 import edu.wpi.first.wpilibj2.command.SubsystemBase;
@@ -161,8 +162,9 @@ public class DriveSubsystem extends SubsystemBase {
 
 
     return run( () -> {
+      
       swerveDrive.drive(new Translation2d(yInput.getAsDouble() * swerveDrive.getMaximumChassisVelocity(),
-                                          -xInput.getAsDouble() * swerveDrive.getMaximumChassisVelocity()),
+                                          xInput.getAsDouble() * swerveDrive.getMaximumChassisVelocity()),
                         thetaInput.getAsDouble() * swerveDrive.getMaximumChassisAngularVelocity(), 
                         false,
                         false);
@@ -179,7 +181,7 @@ public class DriveSubsystem extends SubsystemBase {
 
       // method that makes the robot drive, inputting x y and angle inputs multiplied by the maximum velocities
       swerveDrive.drive(new Translation2d(driveY * swerveDrive.getMaximumChassisVelocity(),
-                                          -driveX * swerveDrive.getMaximumChassisVelocity()),
+                                          driveX * swerveDrive.getMaximumChassisVelocity()),
                         thetaInput.getAsDouble() * swerveDrive.getMaximumChassisAngularVelocity(), 
                         true,
                         false);

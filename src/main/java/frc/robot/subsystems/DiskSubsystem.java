@@ -59,8 +59,8 @@ public class DiskSubsystem extends SubsystemBase {
 
   public Command runDisk() {
     return run(() -> {
-      diskMotor.set(IntakeConstants.kRollerSpeed);
-      diskMotor2.set(IntakeConstants.kRollerSpeed);
+      diskMotor.set(-IntakeConstants.kRollerSpeed);
+      diskMotor2.set(-IntakeConstants.kRollerSpeed);
     });
   }
 
